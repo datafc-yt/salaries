@@ -1,0 +1,27 @@
+{
+  "player_seasons": 5149,
+  "distinct_understat_players": 2059,
+  "seasons": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "leagues": [
+    "bundesliga",
+    "epl",
+    "liga",
+    "ligue 1",
+    "serie a"
+  ],
+  "player_seasons_by_year": {
+    "2017": 888,
+    "2018": 880,
+    "2019": 895,
+    "2020": 854,
+    "2021": 868,
+    "2022": 764
+  }
+}

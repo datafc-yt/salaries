@@ -1,0 +1,10 @@
+model,feature_set,player_seasons,columns,seed,rmse_train_eur_per_week
+random_forest,understat,5149,41,1,14004.277
+random_forest,sofifa,5149,36,1,7749.776
+random_forest,both,5149,50,1,8264.023
+catboost,understat,5149,17,0,25584.018
+catboost,sofifa,5149,12,0,12884.292
+catboost,both,5149,26,0,11411.441
+linear_regression,understat,5149,41,,42153.498
+linear_regression,sofifa,5149,36,,39688.119
+linear_regression,both,5149,50,,34906.631
