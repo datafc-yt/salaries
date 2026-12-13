@@ -28,6 +28,18 @@ def add_gaps(merged, predictions):
     return out
 
 
+def outfield_only(gaps):
+    """Leave out goalkeepers (Understat position "GK" or "GK S").
+
+    Not in the original notebook. The tables of the paper (Tables 2 and 3) are
+    reproduced exactly with this filter: the only goalkeeper of the notebook's
+    top 10 (Marc-Andre ter Stegen, 2021-2022, 10th overpaid) is not in the
+    paper's table, which lists the 11th player-season instead. Understat
+    statistics say little about goalkeeping, which would justify the filter.
+    """
+    return gaps[~gaps["position"].str.contains("GK")]
+
+
 def overpaid(gaps, n=10):
     return gaps.sort_values("gap", ascending=False).head(n)[["season"] + COLUMNS]
 
