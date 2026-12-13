@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salaries"
+version = "1.0.0"
+description = "Evaluating football players' salaries based on advanced game statistics (Data FC, JdS 2023)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Yvenn Amara-Ouali (Data FC)" }]
+requires-python = ">=3.9"
+# Exact versions of the study are pinned in requirements.txt.
+dependencies = ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+catboost = ["catboost"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
