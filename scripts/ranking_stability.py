@@ -6,7 +6,9 @@ seeds 0 to 19 and writes:
 - results/rmse_by_seed.csv: training RMSE of each feature set for each seed;
 - results/ranking_stability.csv: for every player-season that enters a top 10
   (Understat model) with at least one seed, the number of seeds for which it is
-  in the top 10, its rank with seed 1 and its median rank.
+  in the top 10, its rank with seed 1 and its median rank, for the reference
+  rankings (outfield players only, as in the paper) and for the variant of the
+  original notebook (all player-seasons).
 
 Usage (from the root of the repository):
 
@@ -41,12 +43,15 @@ def main():
                               "rmse_train_eur_per_week": round(models.rmse(y, pred), 3)})
             if feature_set == "understat":
                 gaps = rankings.add_gaps(merged, pred)
-                for name, top in [("overpaid", rankings.overpaid(gaps)),
-                                  ("underpaid", rankings.underpaid(gaps))]:
-                    for rank, row in enumerate(top.itertuples(), start=1):
-                        rank_rows.append({"ranking": name, "seed": seed, "rank": rank,
-                                          "player": row.player_name, "club": row.team_title,
-                                          "season": row.season})
+                versions = {"outfield players (reference)": rankings.outfield_only(gaps),
+                            "all player-seasons (notebook)": gaps}
+                for version, data in versions.items():
+                    for name, top in [("overpaid", rankings.overpaid(data)),
+                                      ("underpaid", rankings.underpaid(data))]:
+                        for rank, row in enumerate(top.itertuples(), start=1):
+                            rank_rows.append({"version": version, "ranking": name, "seed": seed,
+                                              "rank": rank, "player": row.player_name,
+                                              "club": row.team_title, "season": row.season})
         print(f"seed {seed} done")
 
     rmse = pd.DataFrame(rmse_rows)
@@ -54,14 +59,15 @@ def main():
     print(rmse.groupby("feature_set")["rmse_train_eur_per_week"].describe().round(0))
 
     ranks = pd.DataFrame(rank_rows)
-    keys = ["ranking", "player", "club", "season"]
+    keys = ["version", "ranking", "player", "club", "season"]
     stability = ranks.groupby(keys).agg(
         seeds_in_top10=("seed", "nunique"), median_rank=("rank", "median")).reset_index()
     seed1 = ranks[ranks["seed"] == models.RANDOM_STATE][keys + ["rank"]].rename(
         columns={"rank": "rank_seed_1"})
     stability = stability.merge(seed1, on=keys, how="left")
     stability["seeds_tested"] = len(seeds)
-    stability = stability.sort_values(["ranking", "rank_seed_1", "median_rank"])
+    stability = stability.sort_values(["version", "ranking", "rank_seed_1", "median_rank"],
+                                      ascending=[False, True, True, True])
     stability.to_csv(RESULTS / "ranking_stability.csv", index=False)
     print(stability.to_string(index=False))
 
