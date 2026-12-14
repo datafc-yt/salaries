@@ -233,7 +233,7 @@ pyproject.toml       package metadata (src/salaries)
 data/README.md       where the data come from and how to get them (no data stored)
 scripts/             download, checks, preparation, experiments, stability, cross-validation, run_all
 src/salaries/        reusable functions (loading, matching, models, rankings)
-notebooks/           short notebooks telling the analysis (published without outputs)
+notebooks/           short notebooks telling the analysis (executed; tables show gaps, no wages)
 results/             metrics, importances, figures, top 10 (no raw data)
 tests/               quick tests on a fabricated sample
 ```
