@@ -45,8 +45,17 @@ sont mesurées sur les données d'entraînement. Les erreurs des modèles SoFIFA
 combiné (8 331) dépendent de la graine du Random Forest : on obtient 7 750 et
 8 264 avec la graine 1, et de 7 723 à 7 947 (SoFIFA) et de 8 215 à 8 491 (les
 deux) avec les graines 0 à 19. Le haut des deux classements est stable d'une
-graine à l'autre, leur seconde moitié beaucoup moins. Détails ci-dessous (en
-anglais).
+graine à l'autre, leur seconde moitié beaucoup moins. Classement de référence :
+sans les gardiens, comme dans le papier et la vidéo.
+
+**Ajout à l'étude : l'erreur sur des joueurs non vus.** Mesurée par validation
+croisée à 5 plis (`results/metrics_cv.csv`), l'erreur du Random Forest Understat
+passe de 14 004 € (données d'entraînement) à environ 38 000 € par semaine
+(37 729 en séparant les saisons de joueurs, 39 009 en séparant les joueurs) ;
+SoFIFA : 22 371 et 28 081 ; les deux : 23 116 et 27 925. Les notes SoFIFA restent
+nettement meilleures que les statistiques Understat. Hors échantillon, CatBoost
+fait aussi bien ou mieux que le Random Forest, et combiner les deux sources
+n'apporte rien ou presque. Détails ci-dessous (en anglais).
 
 **Reproduire.** Python 3.9, puis :
 
@@ -81,14 +90,17 @@ python scripts/run_all.py         (après avoir téléchargé les fichiers SoFIF
      SlidingTackle, Interceptions, HeadingAccuracy, LongPassing, Vision;
    - both (23).
 5. **Rankings** (`src/salaries/rankings.py`): gap = SoFIFA wage − wage predicted
-   by the Random Forest on Understat statistics, season by season.
+   by the Random Forest on Understat statistics, season by season; reference
+   rankings without goalkeepers, as in the paper.
+6. **Out-of-sample error** (`scripts/cross_validation.py`, addition to the
+   study): 5-fold cross-validation of the nine experiments.
 
 Season convention: `year = 2017` is the 2016-2017 season (FIFA 17).
 
 ## Results
 
-All the files below are produced by `scripts/run_experiments.py` and
-`scripts/ranking_stability.py`.
+All the files below are produced by `scripts/run_experiments.py`,
+`scripts/ranking_stability.py` and `scripts/cross_validation.py`.
 
 ### Error of the nine experiments (`results/metrics.csv`)
 
@@ -112,6 +124,32 @@ conclusions do not change: the SoFIFA ratings give a lower error than the
 Understat statistics, and adding the Understat statistics to the ratings does
 not improve it; the Random Forest has the lowest error of the three models.
 
+### Error on unseen player-seasons (`results/metrics_cv.csv`, addition)
+
+Not in the original study. 5-fold cross-validation (`scripts/cross_validation.py`):
+each model is fitted on four folds and evaluated on the fifth. Two ways of
+splitting: by player-season (shuffled, seed 1: another season of the same
+player may be in the training folds) and by player (all the seasons of a player
+in the same fold: the player is entirely unseen). RMSE in euros per week over
+all held-out predictions, training RMSE in brackets.
+
+| Model | Split | Understat | SoFIFA | Both |
+|---|---|---:|---:|---:|
+| Random Forest (seed 1) | player-seasons | 37,729 (14,004) | 22,371 (7,750) | 23,116 (8,264) |
+| Random Forest (seed 1) | players | 39,009 | 28,081 | 27,925 |
+| CatBoost (default, seed 0) | player-seasons | 37,086 (25,584) | 20,264 (12,884) | 20,370 (11,411) |
+| CatBoost (default, seed 0) | players | 38,988 | 25,902 | 25,020 |
+| Linear regression | player-seasons | 42,691 (42,153) | 40,029 (39,688) | 35,447 (34,907) |
+| Linear regression | players | 43,418 | 40,507 | 36,256 |
+
+Reading: the error on unseen data is about 2.7 times the training error for the
+Random Forest (it fits its training data very closely). The SoFIFA ratings stay
+much better predictors of the SoFIFA wage than the Understat statistics. Two
+conclusions of the study are only true of the training error: out of sample,
+CatBoost does as well as or better than the Random Forest, and the combined
+feature set is about as good as the SoFIFA ratings alone (slightly worse when
+splitting by player-season, slightly better when splitting by player).
+
 ### Feature importances (`results/importances_*.csv`, `results/figures/`)
 
 - Understat model: **xGChain** (0.30) and **xGBuildup** (0.13) come first,
@@ -120,25 +158,28 @@ not improve it; the Random Forest has the lowest error of the three models.
 
 ### Overpaid and underpaid player-seasons (`results/top10.md`)
 
-Both top 10 of the paper (Tables 2 and 3) are reproduced to the euro. The
-original notebook ranks all player-seasons; its overpaid top 10 includes one
-goalkeeper (Marc-André ter Stegen, 2021-2022, 10th), who is not in the paper's
-table. Leaving out goalkeepers gives exactly the paper's Table 2 (the 11th
-player-season, Toni Kroos 2020-2021, enters). Both versions are in
-`results/top10.md`.
+Both top 10 of the paper (Tables 2 and 3) are reproduced to the euro.
+
+**Reference rankings: outfield players only.** Goalkeepers are left out, as in
+the paper and in the video: Understat statistics say little about goalkeeping.
+**Variant: the original notebook**, which ranks all player-seasons; its overpaid
+top 10 includes one goalkeeper (Marc-André ter Stegen, 2021-2022, 10th) in
+place of Toni Kroos 2020-2021 (11th); its underpaid top 10 is the same. Both
+versions are in `results/top10.md`, the reference first.
 
 **Stability across seeds** (`results/ranking_stability.csv`, seeds 0 to 19,
-all player-seasons). The head of each ranking is robust, the second half is
-not:
+reference rankings; the file also gives the notebook variant). The head of
+each ranking is robust, the second half is not:
 
 - overpaid: Hazard 2019-2020 and 2020-2021 (20 seeds out of 20), Ronaldo
   2018-2019 (19), Hazard 2017-2018 (18), Higuaín (14), Bale 2016-2017 (13),
-  Messi 2021-2022 (12), Lewandowski (9), Kroos 2018-2019 (6); Kroos 2020-2021
-  is never in the top 10 when goalkeepers are kept, while De Bruyne 2021-2022
-  enters it for 14 seeds;
+  Messi 2021-2022 (12), Lewandowski (9), Kroos 2018-2019 (6), Kroos 2020-2021
+  (2); De Bruyne 2021-2022 (14) and 2018-2019 (12) and Bale 2018-2019 (10)
+  often enter;
 - underpaid: Pedri, Fabián Ruiz and Merino (20 out of 20), Isak (19),
-  André Silva (15), then Mount (9), Guevara (7), Saka (4), Mandi (3),
-  Paulinho (2); Dzeko 2016-2017 (11) and Haaland 2020-2021 (9) often enter.
+  André Silva (16), then Mount (9), Guevara (7), Saka (4), Mandi (3),
+  Paulinho (2); Dzeko 2016-2017 (11), Merino 2019-2020 (10) and Haaland
+  2020-2021 (9) often enter.
 
 The published rankings are those of seed 1, the seed of the original notebook.
 
@@ -175,6 +216,7 @@ pip install -r requirements.txt
    python scripts/prepare_data.py       # data/processed/salaries.csv and merged.csv
    python scripts/run_experiments.py    # results/ (a few minutes, CatBoost is the slowest)
    python scripts/ranking_stability.py  # results/rmse_by_seed.csv, ranking_stability.csv
+   python scripts/cross_validation.py   # results/metrics_cv.csv (about 25 minutes, CatBoost)
    ```
 
 4. **Notebooks** (optional, to explore): `notebooks/01_data.ipynb`,
@@ -189,7 +231,7 @@ LICENSE              MIT (code only)
 requirements.txt     pinned versions
 pyproject.toml       package metadata (src/salaries)
 data/README.md       where the data come from and how to get them (no data stored)
-scripts/             download, checks, preparation, experiments, stability, run_all
+scripts/             download, checks, preparation, experiments, stability, cross-validation, run_all
 src/salaries/        reusable functions (loading, matching, models, rankings)
 notebooks/           short notebooks telling the analysis (published without outputs)
 results/             metrics, importances, figures, top 10 (no raw data)
@@ -216,14 +258,19 @@ hyperparameters, same seed. The reproduced numbers above show it. Details:
   reconstructed with CatBoost's default settings and the position, league and
   season as categorical features. Linear regression uses the same one-hot
   columns as the Random Forest.
-- The outfield-only version of the rankings is an addition (see above).
+- The outfield-only version of the rankings, used as the reference, is an
+  addition to the notebook (see above); it gives the tables of the paper.
+- The out-of-sample error (`scripts/cross_validation.py`,
+  `results/metrics_cv.csv`) is an addition: the original study only reports
+  the training error.
 
 ## Limitations
 
 - **Training error.** The RMSE is computed on the data used to fit the models.
   For a Random Forest, this error is much lower than the error on unseen
-  player-seasons; it compares models on how well they fit, not on how well
-  they predict.
+  player-seasons (about 38,000 instead of 14,004 euros per week for the
+  Understat model, see `results/metrics_cv.csv`); it compares models on how
+  well they fit, not on how well they predict.
 - **Gaps on the training data.** The gaps of the rankings are also measured on
   player-seasons the model has seen.
 - **Incomplete 2021-2022 season.** The Understat files stop on 12 December 2021:

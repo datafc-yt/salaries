@@ -110,6 +110,37 @@ def fit_predict(model_name, merged, feature_set, random_state=None):
     return model, X, y, model.predict(X)
 
 
+def cross_validated_rmse(model_name, merged, feature_set, splits, random_state=None):
+    """Out-of-sample error: fit on the training folds, predict the held-out fold.
+
+    ``splits`` is an iterable of (train_index, test_index) pairs (positions in
+    ``merged``). Returns the RMSE over all held-out predictions and the RMSE of
+    each fold. This is an addition to the original study, which only reports
+    the training error.
+    """
+    if model_name == "catboost":
+        X, y, cat_features = catboost_inputs(merged, feature_set)
+    else:
+        X, y = design_matrix(merged, feature_set)
+    pred = np.empty(len(y))
+    fold_rmse = []
+    for train, test in splits:
+        if model_name == "catboost":
+            model = catboost(0 if random_state is None else random_state)
+            model.fit(X.iloc[train], y.iloc[train], cat_features=cat_features)
+        elif model_name == "random_forest":
+            model = random_forest(RANDOM_STATE if random_state is None else random_state)
+            model.fit(X.iloc[train], y.iloc[train])
+        elif model_name == "linear_regression":
+            model = linear_regression()
+            model.fit(X.iloc[train], y.iloc[train])
+        else:
+            raise ValueError(f"Unknown model: {model_name}")
+        pred[test] = model.predict(X.iloc[test])
+        fold_rmse.append(rmse(y.iloc[test], pred[test]))
+    return rmse(y, pred), fold_rmse
+
+
 def importances(model, X):
     """Mean decrease in impurity of a fitted Random Forest, with its spread across trees."""
     mean = pd.Series(model.feature_importances_, index=X.columns)
