@@ -1,0 +1,8 @@
+group,player_seasons,mean_age_field
+top 10 underpaid,10,22.0
+"top 10 underpaid, outfield only (paper)",10,22.0
+top 20 underpaid,20,23.2
+top 10 overpaid,10,29.0
+all underpaid (gap < 0),3095,24.62
+all overpaid (gap > 0),2053,27.06
+all player-seasons,5149,25.59

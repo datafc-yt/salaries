@@ -1,0 +1,114 @@
+version,ranking,player,club,season,seeds_in_top10,median_rank,rank_seed_1,seeds_tested
+outfield players (reference),overpaid,Cristiano Ronaldo,Juventus,2018-2019,19,3.0,1.0,20
+outfield players (reference),overpaid,Eden Hazard,Real Madrid,2020-2021,20,2.0,2.0,20
+outfield players (reference),overpaid,Eden Hazard,Real Madrid,2019-2020,20,2.0,3.0,20
+outfield players (reference),overpaid,Eden Hazard,Chelsea,2017-2018,18,4.0,4.0,20
+outfield players (reference),overpaid,Gareth Bale,Real Madrid,2016-2017,13,5.0,5.0,20
+outfield players (reference),overpaid,Gonzalo Higuaín,Juventus,2017-2018,14,6.0,6.0,20
+outfield players (reference),overpaid,Lionel Messi,Paris Saint Germain,2021-2022,12,6.5,7.0,20
+outfield players (reference),overpaid,Robert Lewandowski,Bayern Munich,2017-2018,9,8.0,8.0,20
+outfield players (reference),overpaid,Toni Kroos,Real Madrid,2018-2019,6,8.5,9.0,20
+outfield players (reference),overpaid,Toni Kroos,Real Madrid,2020-2021,2,10.0,10.0,20
+outfield players (reference),overpaid,Kevin De Bruyne,Manchester City,2021-2022,14,6.0,,20
+outfield players (reference),overpaid,Kevin De Bruyne,Manchester City,2018-2019,12,7.0,,20
+outfield players (reference),overpaid,Sergio Agüero,Barcelona,2021-2022,2,7.0,,20
+outfield players (reference),overpaid,Gareth Bale,Real Madrid,2018-2019,10,7.5,,20
+outfield players (reference),overpaid,Cristiano Ronaldo,Juventus,2019-2020,5,8.0,,20
+outfield players (reference),overpaid,Sergio Agüero,Manchester City,2019-2020,2,8.5,,20
+outfield players (reference),overpaid,Sergio Agüero,Manchester City,2020-2021,8,8.5,,20
+outfield players (reference),overpaid,Casemiro,Real Madrid,2020-2021,1,9.0,,20
+outfield players (reference),overpaid,Kevin De Bruyne,Manchester City,2020-2021,3,9.0,,20
+outfield players (reference),overpaid,Leroy Sané,Manchester City,2019-2020,4,9.0,,20
+outfield players (reference),overpaid,Luka Modric,Real Madrid,2018-2019,4,9.5,,20
+outfield players (reference),overpaid,Giorgio Chiellini,Juventus,2019-2020,1,10.0,,20
+outfield players (reference),overpaid,N&#;Golo Kanté,Chelsea,2019-2020,1,10.0,,20
+outfield players (reference),underpaid,Pedri,Barcelona,2020-2021,20,1.0,1.0,20
+outfield players (reference),underpaid,Fabián,Real Betis,2017-2018,20,4.0,2.0,20
+outfield players (reference),underpaid,Alexander Isak,Real Sociedad,2020-2021,19,3.0,3.0,20
+outfield players (reference),underpaid,Mikel Merino,Real Sociedad,2020-2021,20,2.5,4.0,20
+outfield players (reference),underpaid,André Silva,Eintracht Frankfurt,2020-2021,16,6.0,5.0,20
+outfield players (reference),underpaid,Bukayo Saka,Arsenal,2020-2021,4,7.5,6.0,20
+outfield players (reference),underpaid,Aissa Mandi,Real Betis,2017-2018,3,8.0,7.0,20
+outfield players (reference),underpaid,Ander Guevara,Real Sociedad,2020-2021,7,7.0,8.0,20
+outfield players (reference),underpaid,Mason Mount,Chelsea,2020-2021,9,7.0,9.0,20
+outfield players (reference),underpaid,Paulinho,Barcelona,2017-2018,2,9.0,10.0,20
+outfield players (reference),underpaid,Dries Mertens,Napoli,2016-2017,1,5.0,,20
+outfield players (reference),underpaid,Duván Zapata,Atalanta,2018-2019,1,5.0,,20
+outfield players (reference),underpaid,Erling Haaland,Borussia Dortmund,2020-2021,9,6.0,,20
+outfield players (reference),underpaid,Aissa Mandi,Real Betis,2018-2019,7,7.0,,20
+outfield players (reference),underpaid,Edin Dzeko,Roma,2016-2017,11,7.0,,20
+outfield players (reference),underpaid,Mikel Merino,Real Sociedad,2019-2020,10,7.0,,20
+outfield players (reference),underpaid,Adnan Januzaj,Real Sociedad,2017-2018,8,7.5,,20
+outfield players (reference),underpaid,Lorenzo Insigne,Napoli,2017-2018,2,7.5,,20
+outfield players (reference),underpaid,Alphonso Davies,Bayern Munich,2019-2020,1,8.0,,20
+outfield players (reference),underpaid,Andrés Guardado,Real Betis,2018-2019,4,8.0,,20
+outfield players (reference),underpaid,Bruno Fernandes,Manchester United,2020-2021,3,8.0,,20
+outfield players (reference),underpaid,Conor Gallagher,Crystal Palace,2021-2022,1,8.0,,20
+outfield players (reference),underpaid,Roberto Firmino,Liverpool,2016-2017,3,8.0,,20
+outfield players (reference),underpaid,Sergi Guardiola,Rayo Vallecano,2021-2022,1,8.0,,20
+outfield players (reference),underpaid,Timo Werner,RasenBallsport Leipzig,2019-2020,1,8.0,,20
+outfield players (reference),underpaid,Mateu Morey,Borussia Dortmund,2020-2021,4,8.5,,20
+outfield players (reference),underpaid,Anssumane Fati,Barcelona,2020-2021,2,9.0,,20
+outfield players (reference),underpaid,Gabriel Jesus,Manchester City,2019-2020,3,9.0,,20
+outfield players (reference),underpaid,Nacho Monreal,Real Sociedad,2020-2021,4,9.0,,20
+outfield players (reference),underpaid,Cristian Tello,Real Betis,2018-2019,1,10.0,,20
+outfield players (reference),underpaid,Gabriel Jesus,Manchester City,2016-2017,2,10.0,,20
+outfield players (reference),underpaid,Willian José,Real Sociedad,2017-2018,1,10.0,,20
+all player-seasons (notebook),overpaid,Cristiano Ronaldo,Juventus,2018-2019,19,3.0,1.0,20
+all player-seasons (notebook),overpaid,Eden Hazard,Real Madrid,2020-2021,20,2.0,2.0,20
+all player-seasons (notebook),overpaid,Eden Hazard,Real Madrid,2019-2020,20,2.0,3.0,20
+all player-seasons (notebook),overpaid,Eden Hazard,Chelsea,2017-2018,18,4.0,4.0,20
+all player-seasons (notebook),overpaid,Gareth Bale,Real Madrid,2016-2017,13,5.0,5.0,20
+all player-seasons (notebook),overpaid,Gonzalo Higuaín,Juventus,2017-2018,14,6.0,6.0,20
+all player-seasons (notebook),overpaid,Lionel Messi,Paris Saint Germain,2021-2022,12,6.5,7.0,20
+all player-seasons (notebook),overpaid,Robert Lewandowski,Bayern Munich,2017-2018,9,8.0,8.0,20
+all player-seasons (notebook),overpaid,Toni Kroos,Real Madrid,2018-2019,6,8.5,9.0,20
+all player-seasons (notebook),overpaid,Marc-André ter Stegen,Barcelona,2021-2022,3,9.0,10.0,20
+all player-seasons (notebook),overpaid,Keylor Navas,Real Madrid,2018-2019,1,5.0,,20
+all player-seasons (notebook),overpaid,Kevin De Bruyne,Manchester City,2021-2022,14,6.0,,20
+all player-seasons (notebook),overpaid,Kevin De Bruyne,Manchester City,2018-2019,8,7.0,,20
+all player-seasons (notebook),overpaid,Sergio Agüero,Manchester City,2020-2021,7,7.0,,20
+all player-seasons (notebook),overpaid,Leroy Sané,Manchester City,2019-2020,2,7.5,,20
+all player-seasons (notebook),overpaid,Gareth Bale,Real Madrid,2018-2019,10,8.0,,20
+all player-seasons (notebook),overpaid,Manuel Neuer,Bayern Munich,2017-2018,8,8.0,,20
+all player-seasons (notebook),overpaid,Sergio Agüero,Barcelona,2021-2022,2,8.0,,20
+all player-seasons (notebook),overpaid,Cristiano Ronaldo,Juventus,2019-2020,4,8.5,,20
+all player-seasons (notebook),overpaid,Sergio Agüero,Manchester City,2019-2020,2,8.5,,20
+all player-seasons (notebook),overpaid,Casemiro,Real Madrid,2020-2021,1,9.0,,20
+all player-seasons (notebook),overpaid,Luka Modric,Real Madrid,2018-2019,3,9.0,,20
+all player-seasons (notebook),overpaid,Kevin De Bruyne,Manchester City,2020-2021,2,9.5,,20
+all player-seasons (notebook),overpaid,Giorgio Chiellini,Juventus,2019-2020,1,10.0,,20
+all player-seasons (notebook),overpaid,N&#;Golo Kanté,Chelsea,2019-2020,1,10.0,,20
+all player-seasons (notebook),underpaid,Pedri,Barcelona,2020-2021,20,1.0,1.0,20
+all player-seasons (notebook),underpaid,Fabián,Real Betis,2017-2018,20,4.0,2.0,20
+all player-seasons (notebook),underpaid,Alexander Isak,Real Sociedad,2020-2021,19,3.0,3.0,20
+all player-seasons (notebook),underpaid,Mikel Merino,Real Sociedad,2020-2021,20,2.5,4.0,20
+all player-seasons (notebook),underpaid,André Silva,Eintracht Frankfurt,2020-2021,15,6.0,5.0,20
+all player-seasons (notebook),underpaid,Bukayo Saka,Arsenal,2020-2021,4,7.5,6.0,20
+all player-seasons (notebook),underpaid,Aissa Mandi,Real Betis,2017-2018,3,8.0,7.0,20
+all player-seasons (notebook),underpaid,Ander Guevara,Real Sociedad,2020-2021,7,8.0,8.0,20
+all player-seasons (notebook),underpaid,Mason Mount,Chelsea,2020-2021,9,7.0,9.0,20
+all player-seasons (notebook),underpaid,Paulinho,Barcelona,2017-2018,2,9.0,10.0,20
+all player-seasons (notebook),underpaid,Dries Mertens,Napoli,2016-2017,1,5.0,,20
+all player-seasons (notebook),underpaid,Duván Zapata,Atalanta,2018-2019,1,5.0,,20
+all player-seasons (notebook),underpaid,Erling Haaland,Borussia Dortmund,2020-2021,9,6.0,,20
+all player-seasons (notebook),underpaid,Aissa Mandi,Real Betis,2018-2019,7,7.0,,20
+all player-seasons (notebook),underpaid,Edin Dzeko,Roma,2016-2017,11,7.0,,20
+all player-seasons (notebook),underpaid,Mateu Morey,Borussia Dortmund,2020-2021,3,7.0,,20
+all player-seasons (notebook),underpaid,Mikel Merino,Real Sociedad,2019-2020,10,7.0,,20
+all player-seasons (notebook),underpaid,Adnan Januzaj,Real Sociedad,2017-2018,8,7.5,,20
+all player-seasons (notebook),underpaid,Lorenzo Insigne,Napoli,2017-2018,2,7.5,,20
+all player-seasons (notebook),underpaid,Alphonso Davies,Bayern Munich,2019-2020,1,8.0,,20
+all player-seasons (notebook),underpaid,Andrés Guardado,Real Betis,2018-2019,4,8.0,,20
+all player-seasons (notebook),underpaid,Bruno Fernandes,Manchester United,2020-2021,3,8.0,,20
+all player-seasons (notebook),underpaid,Conor Gallagher,Crystal Palace,2021-2022,1,8.0,,20
+all player-seasons (notebook),underpaid,Roberto Firmino,Liverpool,2016-2017,3,8.0,,20
+all player-seasons (notebook),underpaid,Sergi Guardiola,Rayo Vallecano,2021-2022,1,8.0,,20
+all player-seasons (notebook),underpaid,Timo Werner,RasenBallsport Leipzig,2019-2020,1,8.0,,20
+all player-seasons (notebook),underpaid,Anssumane Fati,Barcelona,2020-2021,2,9.0,,20
+all player-seasons (notebook),underpaid,Gabriel Jesus,Manchester City,2019-2020,3,9.0,,20
+all player-seasons (notebook),underpaid,Michael Esser,Hannover 96,2017-2018,3,9.0,,20
+all player-seasons (notebook),underpaid,Nacho Monreal,Real Sociedad,2020-2021,3,9.0,,20
+all player-seasons (notebook),underpaid,Cristian Tello,Real Betis,2018-2019,1,10.0,,20
+all player-seasons (notebook),underpaid,Gabriel Jesus,Manchester City,2016-2017,2,10.0,,20
+all player-seasons (notebook),underpaid,Willian José,Real Sociedad,2017-2018,1,10.0,,20
